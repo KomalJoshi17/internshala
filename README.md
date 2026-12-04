@@ -6,11 +6,11 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | [Your Name] |
-| **Phone** | [Your Phone] |
-| **Email** | [Your Email] |
-| **LinkedIn Profile URL** | [Your LinkedIn URL] |
-| **Github (or any public Git repositories showing your work) URL** | [Your GitHub URL] |
+| **Name** | Komal Joshi |
+| **Phone** | +91 9814849868 |
+| **Email** | moudgillkomal6@gmail.com |
+| **LinkedIn Profile URL** | https://www.linkedin.com/in/komal-joshi10/ |
+| **Github (or any public Git repositories showing your work) URL** | https://github.com/KomalJoshi17 |
 
 ---
 
