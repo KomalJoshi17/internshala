@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First Assignment — Product Engineer</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 800px; margin: 40px auto; padding: 0 24px; line-height: 1.5; color: #111; }
+  h1 { font-size: 1.5rem; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 1.15rem; margin-top: 28px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #f5f5f5; }
+  pre, code { font-family: Consolas, monospace; font-size: 0.85rem; background: #f8f8f8; }
+  pre { padding: 12px; overflow-x: auto; border: 1px solid #ddd; }
+  .email { border-left: 3px solid #666; padding-left: 16px; margin: 12px 0; }
+  hr { margin: 32px 0; border: none; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+
+<h1>First Assignment — Product Engineer</h1>
+
+<h2>1. Candidate Details</h2>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Name</td><td>[Your Name]</td></tr>
+<tr><td>Phone</td><td>[Your Phone]</td></tr>
+<tr><td>Email</td><td>[Your Email]</td></tr>
+<tr><td>LinkedIn Profile URL</td><td>[Your LinkedIn URL]</td></tr>
+<tr><td>Github URL</td><td>[Your GitHub URL]</td></tr>
+</table>
+
+<h2>2. Question: Code Change</h2>
+<p><strong>Change:</strong> <code>multiplyByFive($arg)</code> now returns <code>-1</code> when <code>!is_int($arg)</code>, else <code>$arg * 5</code>.</p>
+<pre>fix: guard multiplyByFive against non-integer arguments
+
+Return -1 when $arg is not an int instead of relying on implicit
+coercion during multiplication. Keeps the declared int return type while
+avoiding unintended results for invalid input types.</pre>
+<p><strong>Bonus:</strong> Concerns: (1) <code>-1</code> as a magic error sentinel is ambiguous for callers; (2) <code>is_int</code> rejects numeric strings that PHP might otherwise coerce; (3) a guard clause is clearer than a return ternary; (4) prefer <code>InvalidArgumentException</code> or nullable/Result types over silent <code>-1</code>; (5) add unit tests for int, float, string, and null inputs.</p>
+
+<h2>3. Question: Task Approach</h2>
+<p><strong>Answer:</strong></p>
+<ol>
+<li><strong>Clarify the business goal.</strong> Send a short email to Sales (Section 4) on success metrics, audience, and funnel placement.</li>
+<li><strong>Review existing assets.</strong> ESP/CRM, brand guidelines, privacy and consent copy, existing APIs or embeds.</li>
+<li><strong>Define MVP scope.</strong> Fields, opt-in model, thank-you state, standalone page vs site section.</li>
+<li><strong>Non-functional requirements.</strong> Compliance, spam protection, rate limiting, analytics events, locales.</li>
+<li><strong>Technical design.</strong> Backend → ESP integration; keep secrets server-side; data model for subscribers.</li>
+<li><strong>UX and content.</strong> Wireframe with Sales-aligned value proposition and error states.</li>
+<li><strong>Implementation.</strong> Page, form, validation, API, ESP, analytics, accessibility, responsive layout.</li>
+<li><strong>QA and launch.</strong> Cross-device tests, opt-in verification, Sales staging review, deploy with error monitoring.</li>
+<li><strong>Post-launch.</strong> Share signup metrics with Sales; iterate on copy and conversion.</li>
+</ol>
+
+<h2>4. Question: Communication For Requirement Gathering</h2>
+<div class="email">
+<p><strong>Subject:</strong> Newsletter signup page — quick inputs needed to scope MVP</p>
+<p>Hi [Sales Team],</p>
+<p>Thanks for flagging the newsletter signup page. To build something that supports your pipeline and avoid rework, I need a few details. A 20-minute call this week works; otherwise please reply inline.</p>
+<p><strong>Goals and audience</strong></p>
+<ol>
+<li>Primary goal (leads, nurture, announcements)?</li>
+<li>Target audience (donors, partners, public, geography)?</li>
+</ol>
+<p><strong>Content and design</strong></p>
+<ol start="3">
+<li>Preferred headline/copy or draft from brand guidelines?</li>
+<li>Match existing layout or standalone landing page for v1?</li>
+</ol>
+<p><strong>Form and data</strong></p>
+<ol start="5">
+<li>Required fields for v1 (email only vs name, phone, organization)?</li>
+<li>Welcome or double opt-in email?</li>
+<li>CRM list or campaign name for signups?</li>
+</ol>
+<p><strong>Success and timeline</strong></p>
+<ol start="8">
+<li>Success metric for first 30 days?</li>
+<li>Launch date tied to a campaign?</li>
+</ol>
+<p>If we align on 1–7 by [Tuesday], I can share a wireframe by [Thursday] and a staging link by [next week] for review.</p>
+<p>Thanks,<br>[Your Name]</p>
+</div>
+
+<h2>5. Exercise: UI/UX Assessment</h2>
+<p>Site: https://shareatdoorstep.com/donate/</p>
+<table>
+<tr><th>#</th><th>Summary</th><th>Description</th><th>Type</th></tr>
+<tr><td>1</td><td>Clear mission alignment</td><td>NGO matching and campaigns explain why a convenience fee exists vs plain disposal.</td><td>Good</td></tr>
+<tr><td>2</td><td>Structured pickup options</td><td>Tiers show features, weight limits, and accepted items for self-service selection.</td><td>Good</td></tr>
+<tr><td>3</td><td>Operational transparency</td><td>Lift/floor and society notes reduce failed pickups.</td><td>Good</td></tr>
+<tr><td>4</td><td>Payment support</td><td>Helpline for payment issues reduces checkout abandonment.</td><td>Good</td></tr>
+<tr><td>5</td><td>High cognitive load</td><td>Many categories and long lists overwhelm first-time donors without a guided path.</td><td>Bad</td></tr>
+<tr><td>6</td><td>Late pricing clarity</td><td>“Onwards” pricing may surprise users expecting free pickup; earlier total estimate would help.</td><td>Bad</td></tr>
+<tr><td>7</td><td>Dense taxonomy</td><td>Repetitive item blocks are hard to scan on mobile.</td><td>Bad</td></tr>
+<tr><td>8</td><td>Scheduling copy</td><td>Honest about date ranges but feels less certain than fixed slots.</td><td>Neutral</td></tr>
+<tr><td>9</td><td>NGO email promise</td><td>Trust lever if follow-through is clear post-submit.</td><td>Good</td></tr>
+<tr><td>10</td><td>Suggestion: guided chooser</td><td>Wizard: location → item chips → recommended pickup with price and SLA.</td><td>Suggestion</td></tr>
+<tr><td>11</td><td>Suggestion: progress bar</td><td>Steps: Location → Items → Address → Schedule → Pay.</td><td>Suggestion</td></tr>
+<tr><td>12</td><td>Suggestion: accessibility</td><td>Consistent labels and focus order on long forms.</td><td>Suggestion</td></tr>
+</table>
+
+<h2>6. Exercise: Backend Design</h2>
+<p>Site: https://milaap.org/crowdfunding/fundraisers</p>
+<p><strong>Answer (inferred schema):</strong></p>
+<pre>
+users (id, display_name, email, status, ...)
+fundraisers (id, slug, title, story, organizer_user_id, category_id,
+             currency, goal_amount, status, is_urgent, cover_media_id, ...)
+fundraiser_stats (fundraiser_id PK, amount_raised, donor_count,
+                  percent_funded, last_contribution_at)
+contributions (id, fundraiser_id, donor_user_id, amount, currency,
+               payment_status, provider ids, is_anonymous, created_at)
+categories (id, name, slug)
+media_assets (id, url, type)
+tags / fundraiser_tags (optional)
+locations (fundraiser_id, city, state, country) — optional
+</pre>
+<p>Listing cards read <code>fundraisers</code> + <code>fundraiser_stats</code> + organizer name; amounts aggregate from successful <code>contributions</code>. Stats are often materialized for performance.</p>
+
+</body>
+</html>
